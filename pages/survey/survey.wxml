@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <text class="title">请告诉我们您的现状与诉求 ✨</text>
+  </view>
+
+  <form bindsubmit="submitForm">
+    <view class="form-card">
+      
+      <view class="form-group">
+        <view class="label">1. 您买保险的主要诉求？(可多选)</view>
+        <checkbox-group name="concerns" class="tag-group">
+          <label class="tag-label">
+            <checkbox value="防范大病花钱" class="hidden-checkbox"/> 
+            <view class="tag">防范大病花钱</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="弥补生病收入损失" class="hidden-checkbox"/> 
+            <view class="tag">弥补生病收入损失</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="日常意外防范" class="hidden-checkbox"/> 
+            <view class="tag">日常意外防范</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="给家人留保障" class="hidden-checkbox"/> 
+            <view class="tag">给家人留保障</view>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <view class="form-group">
+        <view class="label">2. 您的身体健康情况？(可多选)</view>
+        <checkbox-group name="health" class="tag-group">
+          <label class="tag-label">
+            <checkbox value="身体健康无异常" class="hidden-checkbox"/> 
+            <view class="tag">身体健康无异常</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="有结节等小毛病" class="hidden-checkbox"/> 
+            <view class="tag">有结节等小毛病</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="经常熬夜/亚健康" class="hidden-checkbox"/> 
+            <view class="tag">经常熬夜/亚健康</view>
+          </label>
+          <label class="tag-label">
+            <checkbox value="有慢病(高血压等)" class="hidden-checkbox"/> 
+            <view class="tag">有慢病(高血压等)</view>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <view class="form-group">
+        <view class="label">3. 您的职业情况</view>
+        <input class="input" type="text" name="occupation" placeholder="如：办公室职员/外卖骑手/家庭主妇 等" />
+      </view>
+
+      <view class="form-group">
+        <view class="label">4. 您目前处于哪个人生阶段？</view>
+        <radio-group name="lifeStage" class="tag-group">
+          <label class="tag-label">
+            <radio value="在校学生" class="hidden-checkbox"/> 
+            <view class="tag">在校学生</view>
+          </label>
+          <label class="tag-label">
+            <radio value="单身贵族" class="hidden-checkbox"/> 
+            <view class="tag">单身贵族</view>
+          </label>
+          <label class="tag-label">
+            <radio value="二人世界" class="hidden-checkbox"/> 
+            <view class="tag">二人世界</view>
+          </label>
+          <label class="tag-label">
+            <radio value="有孩家庭" class="hidden-checkbox"/> 
+            <view class="tag">有孩家庭</view>
+          </label>
+          <label class="tag-label">
+            <radio value="退休养老" class="hidden-checkbox"/> 
+            <view class="tag">退休养老</view>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-group">
+        <view class="label">5. 您的基本信息</view>
+        <view class="row">
+          <input class="input half-input" type="number" name="age" placeholder="年龄(岁)" />
+          <radio-group name="gender" class="radio-group half-input">
+            <label class="radio-label"><radio value="男" checked="true" color="#00C48F"/> 男</label>
+            <label class="radio-label"><radio value="女" color="#FF9F1C"/> 女</label>
+          </radio-group>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="label">6. 您的大致年收入 (万元)</view>
+        <input class="input" type="digit" name="income" placeholder="用于评估合理的保费预算，如: 15" />
+      </view>
+
+    </view>
+
+    <button class="submit-btn" form-type="submit" loading="{{isLoading}}">
+      {{isLoading ? 'AI分析中...' : '免费生成专属方案'}}
+    </button>
+  </form>
+</view>

@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="summary-box">
+    <image class="ai-icon" src="{{avatarSrc}}" mode="aspectFit" />
+    <view class="summary-content">
+      <view class="summary-text">{{result.summary}}</view>
+      <view class="planning-idea" wx:if="{{result.planningIdea}}">【核心规划思路】{{result.planningIdea}}</view>
+    </view>
+  </view>
+
+  <view class="recommendation-list" wx:if="{{result.recommendations && result.recommendations.length > 0}}">
+    <view class="section-title">💡 推荐配置方案</view>
+    
+    <block wx:for="{{result.recommendations}}" wx:key="type">
+      <view class="card">
+        <view class="card-header">
+          <text class="ins-type">{{item.type}}</text>
+        </view>
+        <view class="card-body">
+          <view class="reason">推荐理由：{{item.reason}}</view>
+          
+          <view class="pros-cons">
+            <view class="pros">
+              <text class="tag-title">👍 优势</text>
+              <view class="tag-list">
+                <text class="tag pro-tag" wx:for="{{item.pros}}" wx:for-item="pro" wx:key="*this">{{pro}}</text>
+              </view>
+            </view>
+            
+            <view class="cons">
+              <text class="tag-title">⚠️ 注意</text>
+              <view class="tag-list">
+                <text class="tag con-tag" wx:for="{{item.cons}}" wx:for-item="con" wx:key="*this">{{con}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+
+  <button class="back-btn" bindtap="goBack">重新测评</button>
+</view>

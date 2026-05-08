@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <text class="title">AI 智能保险对比 ⚖️</text>
+    <text class="subtitle">深度剖析，帮您做出明智选择</text>
+  </view>
+
+  <form bindsubmit="submitCompare">
+    <view class="form-card">
+      <view class="form-group">
+        <view class="label">1. 您的身体状况/既往病史</view>
+        <textarea class="textarea" name="health" placeholder="如：甲状腺结节2级、有乙肝小三阳等。AI将据此评估核保风险..." />
+      </view>
+
+      <view class="form-group">
+        <view class="label">2. 保险对比</view>
+        <view class="vs-container">
+          <input class="input vs-input {{activeInput === 'ins1' ? 'active-input' : ''}}" type="text" name="ins1" value="{{ins1Value}}" bindinput="onIns1Input" bindfocus="onIns1Focus" placeholder="保险A" />
+          <view class="vs-badge">VS</view>
+          <input class="input vs-input {{activeInput === 'ins2' ? 'active-input' : ''}}" type="text" name="ins2" value="{{ins2Value}}" bindinput="onIns2Input" bindfocus="onIns2Focus" placeholder="保险B" />
+        </view>
+
+        <view class="quick-select">
+          <view class="quick-title">热门险种与产品 (点击快捷填入)：</view>
+          <view class="quick-tags">
+            <text class="quick-tag" wx:for="{{quickTags}}" wx:key="*this" bindtap="fillIns" data-name="{{item}}">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <button class="submit-btn" form-type="submit" loading="{{isLoading}}">
+      {{isLoading ? 'AI 深度对比中...' : '开始对比'}}
+    </button>
+  </form>
+
+  <!-- 结果展示区 -->
+  <view class="result-area" wx:if="{{result}}">
+    <view class="summary-box">
+      <view class="summary-text">{{result.summary}}</view>
+    </view>
+
+    <!-- 同险种的逐条对比列表 -->
+    <view class="compare-table" wx:if="{{result.isSameType}}">
+      <view class="table-header">
+        <view class="th item-label">对比维度</view>
+        <view class="th item-val">{{result.ins1Name}}</view>
+        <view class="th item-val">{{result.ins2Name}}</view>
+      </view>
+      <block wx:for="{{result.details}}" wx:key="dimension">
+        <view class="table-row">
+          <view class="td item-label">{{item.dimension}}</view>
+          <view class="td item-val">{{item.ins1Desc}}</view>
+          <view class="td item-val">{{item.ins2Desc}}</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 不同险种的差异解释 -->
+    <view class="diff-list" wx:else>
+      <block wx:for="{{result.details}}" wx:key="dimension">
+        <view class="diff-card">
+          <view class="diff-title">{{item.dimension}}</view>
+          <view class="diff-desc"><text class="ins-name">{{result.ins1Name}}：</text>{{item.ins1Desc}}</view>
+          <view class="diff-desc"><text class="ins-name">{{result.ins2Name}}：</text>{{item.ins2Desc}}</view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 结论与健康核保建议 -->
+    <view class="conclusion-box">
+      <view class="section-title">💡 AI 最终建议</view>
+      <view class="conclusion-text">{{result.conclusion}}</view>
+      
+      <view class="health-advice" wx:if="{{result.healthAdvice}}">
+        <text class="tag-title">⚠️ 针对您的健康提示：</text>
+        <view class="health-text">{{result.healthAdvice}}</view>
+      </view>
+    </view>
+  </view>
+</view>

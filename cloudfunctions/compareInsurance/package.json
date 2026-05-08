@@ -1,0 +1,13 @@
+{
+  "name": "compareInsurance",
+  "version": "1.0.0",
+  "description": "调用 DeepSeek API 进行两款保险的对比",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "wx-server-sdk": "~2.6.3"
+  }
+}

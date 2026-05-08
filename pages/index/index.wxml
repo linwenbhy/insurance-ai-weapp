@@ -1,0 +1,69 @@
+<view class="container">
+  <view class="header">
+    <text class="title">保险防坑指南 💡</text>
+    <text class="subtitle">买保险前，先了解这四大基础险种</text>
+  </view>
+
+  <view class="ins-list">
+    <!-- 百万医疗险 -->
+    <view class="ins-card">
+      <view class="ins-header">
+        <text class="ins-name">百万医疗险</text>
+        <text class="ins-tag">人人必备</text>
+      </view>
+      <view class="ins-desc">几百块撬动几百万保额，社保的最佳搭档，花多少报多少。</view>
+      <view class="ins-info">
+        <view class="info-item"><text class="info-label">解决诉求：</text><text class="info-val">生大病时的天价住院和手术费、社保外特效药费用</text></view>
+        <view class="info-item"><text class="info-label">适用人群：</text><text class="info-val">刚出生的小孩 ~ 60岁左右的成年人（需符合健康告知）</text></view>
+      </view>
+    </view>
+
+    <!-- 重疾险 -->
+    <view class="ins-card">
+      <view class="ins-header">
+        <text class="ins-name">重疾险</text>
+        <text class="ins-tag">收入补偿</text>
+      </view>
+      <view class="ins-desc">确诊合同约定的重大疾病，直接赔付一笔现金，钱想怎么花都行。</view>
+      <view class="ins-info">
+        <view class="info-item"><text class="info-label">解决诉求：</text><text class="info-val">弥补大病期间无法工作的收入中断、偿还房贷车贷、休养费</text></view>
+        <view class="info-item"><text class="info-label">适用人群：</text><text class="info-val">家庭经济支柱、小孩（避免父母辞职照顾导致家庭收入暴跌）</text></view>
+      </view>
+    </view>
+
+    <!-- 意外险 -->
+    <view class="ins-card">
+      <view class="ins-header">
+        <text class="ins-name">意外险</text>
+        <text class="ins-tag">极高杠杆</text>
+      </view>
+      <view class="ins-desc">防范外来的、突发的、非本意的意外伤害。</view>
+      <view class="ins-info">
+        <view class="info-item"><text class="info-label">解决诉求：</text><text class="info-val">猫抓狗咬、骨折跌倒、交通事故等导致的门诊住院或伤残</text></view>
+        <view class="info-item"><text class="info-label">适用人群：</text><text class="info-val">所有人，尤其是活泼好动的小孩和腿脚不便的老年人</text></view>
+      </view>
+    </view>
+
+    <!-- 定期寿险 -->
+    <view class="ins-card">
+      <view class="ins-header">
+        <text class="ins-name">定期寿险</text>
+        <text class="ins-tag">爱与责任</text>
+      </view>
+      <view class="ins-desc">极端情况下（身故/全残）才赔付，把爱和钱留给家人。</view>
+      <view class="ins-info">
+        <view class="info-item"><text class="info-label">解决诉求：</text><text class="info-val">防止顶梁柱倒下后，家人失去生活来源、房子被银行法拍</text></view>
+        <view class="info-item"><text class="info-label">适用人群：</text><text class="info-val">有房贷车贷、上有老下有小、承担主要经济来源的成年人</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-placeholder"></view>
+</view>
+
+<view class="bottom-bar">
+  <view class="btn-group">
+    <button class="ai-btn primary-btn" bindtap="goToSurvey">🤖 AI 专属定制</button>
+    <button class="ai-btn secondary-btn" bindtap="goToCompare">⚖️ AI 保险对比</button>
+  </view>
+</view>
